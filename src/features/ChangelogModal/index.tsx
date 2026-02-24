@@ -14,10 +14,9 @@ const ChangelogModal = memo<{ currentId?: string }>(({ currentId }) => {
   const navigate = useNavigate();
 
   useTimeout(() => {
-    if (!currentId) return;
-    if (!latestChangelogId) {
+    if (!currentId) return;    
+    if (latestChangelogId !== currentId) {
       updateSystemStatus({ latestChangelogId: currentId });
-    } else if (latestChangelogId !== currentId) {
       navigate('/changelog/modal');
     }
   }, 1000);
